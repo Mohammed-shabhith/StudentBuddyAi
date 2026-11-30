@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Student Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>AI Student Buddy</h1>
+      <p>Learn any concept in plain English with real-world analogies.</p>
+    </header>
+
+    <section class="search-panel">
+      <form id="explain-form">
+        <div class="input-row">
+          <input
+            type="text"
+            id="concept-input"
+            placeholder="What do you want to learn? (e.g., Recursion, Inflation)"
+            required
+          />
+          <button type="submit" id="submit-btn">Explain</button>
+        </div>
+
+        <div class="difficulty-group" role="radiogroup" aria-label="Difficulty level">
+          <label class="pill">
+            <input type="radio" name="level" value="Explain Like I'm 10" checked />
+            <span>Like I'm 10</span>
+          </label>
+          <label class="pill">
+            <input type="radio" name="level" value="High School" />
+            <span>High School</span>
+          </label>
+          <label class="pill">
+            <input type="radio" name="level" value="College / Deep Dive" />
+            <span>College</span>
+          </label>
+        </div>
+      </form>
+
+      <div class="sample-topics">
+        <span>Try:</span>
+        <button type="button" class="chip" data-topic="Photosynthesis">Photosynthesis</button>
+        <button type="button" class="chip" data-topic="Recursion in Programming">Recursion</button>
+        <button type="button" class="chip" data-topic="Compound Interest">Compound Interest</button>
+        <button type="button" class="chip" data-topic="How DNS Works">How DNS Works</button>
+      </div>
+    </section>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Breaking it down for you...</p>
+    </div>
+
+    <div id="error-box" class="error-box hidden"></div>
+
+    <main id="results" class="results-grid hidden">
+      <article class="card card-explanation">
+        <div class="card-header">
+          <h2>Simple Explanation</h2>
+          <span id="badge-level" class="badge"></span>
+        </div>
+        <p id="explanation-text"></p>
+      </article>
+
+      <article class="card card-example">
+        <h2>Real-World Example</h2>
+        <p id="example-text"></p>
+      </article>
+
+      <article class="card card-takeaway">
+        <h2>Key Takeaway</h2>
+        <p id="takeaway-text"></p>
+      </article>
+
+      <article class="card card-quiz">
+        <h2>Quick Check</h2>
+        <p id="quiz-question" class="quiz-question"></p>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback hidden"></p>
+      </article>
+    </main>
+
+    <section id="history-section" class="history-section hidden">
+      <div class="history-header">
+        <h3>Recent Topics</h3>
+        <button type="button" id="clear-history" class="link-btn">Clear</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
